@@ -5,7 +5,7 @@
     - Setting up your metadata
     - Dependencies
     - Repositories
-    - URL generator
+    - [URL generator](https://github.com/MadLadSquad/pkggen/wiki/The-URL-generator)
     - GitHub generator
   - How to test
   - How to deploy
