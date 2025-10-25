@@ -2,6 +2,9 @@
 - User guide
   - Installation
   - How to package
+    - Setting up your metadata
+    - Dependencies
+    - Repositories
     - URL generator
     - GitHub generator
   - How to test
