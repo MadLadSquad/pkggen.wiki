@@ -10,7 +10,7 @@
   - How to test
   - How to deploy
 - Creating a custom generator
-  - Artifact generators
+  - [Artifact generators](https://github.com/MadLadSquad/pkggen/wiki/Artifact-generators)
   - Distribution generators
   - Repository generators
   - Testing generators
