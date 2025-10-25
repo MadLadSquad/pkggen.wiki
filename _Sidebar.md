@@ -1,0 +1,19 @@
+- [Home](https://github.com/MadLadSquad/pkggen/wiki/Home)
+- User guide
+  - Installation
+  - How to package
+    - URL generator
+    - GitHub generator
+  - How to test
+  - How to deploy
+- Creating a custom generator
+  - Artifact generators
+  - Distribution generators
+  - Repository generators
+  - Testing generators
+  - Deployment generators
+- Tips
+  - Ebuild tips
+  - PKGBUILD tips
+  - RPM tips
+  - DEB tips
