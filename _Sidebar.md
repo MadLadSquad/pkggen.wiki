@@ -8,7 +8,6 @@
       - RPMs
       - DEBs
     - Dependencies
-    - Repositories
     - [URL generator](https://github.com/MadLadSquad/pkggen/wiki/The-URL-generator)
     - [GitHub generator](https://github.com/MadLadSquad/pkggen/wiki/GitHub-generator)
   - How to test
