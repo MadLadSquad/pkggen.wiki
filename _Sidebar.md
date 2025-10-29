@@ -3,6 +3,10 @@
   - Installation
   - How to package
     - Setting up your metadata
+      - Ebuilds
+      - PKGBUILDs
+      - RPMs
+      - DEBs
     - Dependencies
     - Repositories
     - [URL generator](https://github.com/MadLadSquad/pkggen/wiki/The-URL-generator)
@@ -15,8 +19,3 @@
   - Repository generators
   - Testing generators
   - Deployment generators
-- Tips
-  - Ebuild tips
-  - PKGBUILD tips
-  - RPM tips
-  - DEB tips
