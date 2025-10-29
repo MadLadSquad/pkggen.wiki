@@ -2,7 +2,7 @@
 - User guide
   - Installation
   - How to package
-    - Setting up your metadata
+    - [Setting up your metadata](https://github.com/MadLadSquad/pkggen/wiki/Setting-up-your-metadata)
       - Ebuilds
       - PKGBUILDs
       - RPMs
