@@ -1,5 +1,16 @@
 The GitHub generator allows you to automatically fetch the latest releate/tag/commit of your project from GitHub using the GitHub API.
 
+## GitHub API usage
+This generator does not require any specific secrets to be added to `$CONFIG/secrets.yaml`, especially when generating packages from public repositories.
+
+However, if you are generating a large number of packages in bulk, you might find that GitHub's rate limits are too tight for your usage needs. You can expand them by generating a free GitHub API key for your account. This should bump the rate limit quota by enough to allow you to generate about 1000 packages in parallel without hitting rate limits.
+
+To add your GitHub API key, generate a fine-grained personal access token with no additional permissions and then copy the token into `$CONFIG/secrets.yaml` like this:
+```yaml
+github_key: "github_pat_..."
+```
+
+## Input structure
 Its input struct looks like this:
 ```json
 {
