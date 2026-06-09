@@ -1,12 +1,12 @@
 Artifact generators are scripts that fetch the latest version of your source code/binary. They do the following:
 
 1. Find the latest version of your source code/binary
-1. Download it and compote its hashes in various formats
+1. Download it and compute its hashes in various formats
 1. Add its size
 1. Export all the data according to the artifact input/output format
 
 ## Generator input
-Artifact generators get access to the root package structure, which includes the package's name, description, homepage, etc. Inside the root package structure the user can include an additional object for the generator. This is the pattern we use for our first-party generators, so we recommend that you follow it.
+Artifact generators get access to the root package structure, which includes the package's name, description, homepage, etc. Inside the root package structure, the user can include an additional object for the generator. This is the pattern we use for our first-party generators, so we recommend that you follow it.
 
 For example:
 
@@ -58,16 +58,16 @@ The output of artifact generators looks like this:
 ```
 
 > [!NOTE]
-> The `exports` object is optional. If it exists and it contains the same variable as one that was defined previously in the package metadata, pkggen uses the value from the package metadata, since it's assumed that it was added there to override the value inside of the exports object.
+> The `exports` object is optional. If it exists and contains the same variable as one that was defined previously in the package metadata, pkggen uses the value from the package metadata, since it's assumed that it was added there to override the value inside the exports object.
 
 > [!NOTE]
-> The blake2b and blake2s checksums are set to 512 and 256 bits respectively, since we assume that most packaging systems will want for them to be of the highest byte size. If you find to be using a packaging system with a variable-size blake2b/s checksum, please create a feature request.
+> The blake2b and blake2s checksums are set to 512 and 256 bits respectively, since we assume that most packaging systems will want them to be of the highest byte size. If you find yourself using a packaging system with a variable-size blake2b/s checksum, please create a feature request.
 
 > [!NOTE]
 > The list of checksums must always contain the results of the following hashing algorithms:
 >
-> 1. BLAKE2B(512bit)
-> 1. BLAKE2S(256bit)
+> 1. BLAKE2B (512-bit)
+> 1. BLAKE2S (256-bit)
 > 1. SHA3:
 >    - 224
 >    - 256
@@ -84,4 +84,4 @@ The output of artifact generators looks like this:
 > If a packaging system requires the use of a hashing algorithm that is not part of pkggen by default, submit a bug report, or in cases of outdated and insecure hashing algorithms, consider submitting bug reports and feature requests to their project instead.
 
 ## Examples
-Good examples of how an artifact generator looks like are the built-in GitHub and URL generators. You can find them as part of the source code of pkggen.
+Good examples of what an artifact generator looks like are the built-in GitHub and URL generators. You can find them as part of the source code of pkggen.

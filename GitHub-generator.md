@@ -1,4 +1,4 @@
-The GitHub generator allows you to automatically fetch the latest releate/tag/commit of your project from GitHub using the GitHub API.
+The GitHub generator allows you to automatically fetch the latest release/tag/commit of your project from GitHub using the GitHub API.
 
 ## GitHub API usage
 This generator does not require any specific secrets to be added to `$CONFIG/secrets.yaml`, especially when generating packages from public repositories.
@@ -42,7 +42,7 @@ Its input struct looks like this:
 }
 ```
 > [!NOTE]
-> Note that this is a showcase of all the possible keys, some keys may cause conflicts when both declared. Others only work for specific query types
+> Note that this is a showcase of all the possible keys; some keys may cause conflicts when both are declared. Others only work for specific query types.
 
 There are 3 mandatory fields for the GitHub generator to work:
 
@@ -60,10 +60,10 @@ All other fields will be defined in the following sections.
 ### Commit queries
 When setting the `query` field to `commits`, the generator tries to:
 
-1. If an additional `version` field is declared containing a commit SHA - tries to find a commit with that SHA and if it finds it, it uses that commit's source archive as the source tarball
-1. If there is no additonal `version` field, it simply uses the latest commit's archive source tarball
+1. If an additional `version` field is declared containing a commit SHA - tries to find a commit with that SHA, and if it finds it, it uses that commit's source archive as the source tarball
+1. If there is no additional `version` field, it simply uses the latest commit's source tarball archive
 
-Commit versions cannot be controled by the user. Instead we use the commit's commiter date in the `YYYYMMDD` date format.
+Commit versions cannot be controlled by the user. Instead, we use the commit's committer date in the `YYYYMMDD` date format.
 
 ### Tag queries
 When setting the `query` field to `tags`, the generator tries to do the following:
@@ -71,15 +71,15 @@ When setting the `query` field to `tags`, the generator tries to do the followin
 1. Selecting the tag:
    - It checks if the optional `select` field is defined. If it is, the regex string is used as a filter for the list of tags. This field cannot be used along with `version`
    - If there is no `select` field but there is the optional `version` field, it tries to find that specific version and use its source tarball
-   - If there is no `select` field and there is no `version` field it selects the latest tag
-1. Transforming the tag(optional):
-   - The `transforms` field is an optional field that allows for you to write regex replace sequences for transforming versions with unorthodox formats into a format that packaging systems accept. It is an array of pairs(JSON arrays with 2 members) where the first member of the pair is the search string and the second is the replace string. Each pair is applied sequentially.
+   - If there is no `select` field and there is no `version` field, it selects the latest tag
+1. Transforming the tag (optional):
+   - The `transforms` field is an optional field that allows you to write regex replace sequences for transforming versions with unorthodox formats into a format that packaging systems accept. It is an array of pairs (JSON arrays with 2 members) where the first member of the pair is the search string and the second is the replace string. Each pair is applied sequentially.
    - Replacements are applied for any version, regardless of whether it was fetched with the `version` key
 
 ### Release queries
 Release queries follow the same steps as tag queries, except for the following:
 
-1. Releases can be drafts or pre-releases. By default, we only use regular releases, however, we allow for you to disable this filtering by setting the `include-drafts` and `include-pre-releases` fields to `true` respectively.
+1. Releases can be drafts or pre-releases. By default, we only use regular releases; however, we allow you to disable this filtering by setting the `include-drafts` and `include-pre-releases` fields to `true` respectively.
 1. GitHub releases support attaching additional artifacts to them. These artifacts can be downloaded by adding their names in the optional `artifacts` array. Each name can be templated using the `{parameter}` syntax, where we accept the following parameters:
    - `version`
    - `pkgname`
@@ -93,7 +93,7 @@ Release queries follow the same steps as tag queries, except for the following:
 The GitHub generator also exports the following variables:
 
 1. `description` - The GitHub repository's description if defined
-1. `license` - The GitHub repository's license if defined
+1. `license` - The GitHub repository's licence if defined
 1. `homepage` - The GitHub repository's homepage if defined
 
-These variables will only take precedent if not defined previously in the metadata file.
+These variables will only take precedence if not defined previously in the metadata file.
